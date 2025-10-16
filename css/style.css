@@ -1,0 +1,363 @@
+:root{
+    --ColorPrimario: #3a7bd5;   /* Azul claro */
+    --ColorSecundario: #ffda44; /* Amarillo suave */
+    --ColorFondo: #f9f9f9;      /* Fondo blanco claro */
+    --ColorTexto: #1a1a1a;      /* Texto oscuro */
+}
+
+/*Reset básico*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--ColorTexto);
+}
+
+body {
+    background-color: var(--ColorFondo);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    gap: 20px;
+    padding: 20px;
+}
+
+/*Header*/
+header {
+    grid-row: 1 / 2;
+    text-align: center;
+    border-bottom: 2px solid var(--ColorPrimario);
+    padding-bottom: 10px;
+}
+
+header h1 {
+    font-size: 3rem;
+    color: var(--ColorPrimario);
+    letter-spacing: 2px;
+}
+
+/*Titulo principal*/
+h1 {
+    text-align: center;
+    margin: 20px 0;
+    font-weight: 700;
+    color: var(--ColorPrimario);
+}
+
+/*Formulario agregar - contenedor*/
+.contenedorFormularioAgregar {
+    max-width: 500px;
+    margin: 0 auto; /* Centrado horizontal */
+    background: #ffffff; /* Fondo blanco */
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    align-items: center;
+    justify-items: center; /* Centrar contenido */
+}
+
+/*Inputs*/
+input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    background: #f2f2f2;
+    border: 2px solid var(--ColorPrimario);
+    border-radius: 6px;
+    color: var(--ColorTexto);
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: var(--ColorSecundario);
+    outline: none;
+}
+
+/*Botón agregar*/
+#boton_Agregar {
+    background: var(--ColorSecundario);
+    border: none;
+    padding: 12px 20px;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ColorTexto);
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition: background-color 0.3s;
+}
+
+#boton_Agregar:hover {
+    background-color: #ffe066;
+}
+
+/* Contenedor de juegos - Grid RESPONSIVE */
+.contenedorElementosDeJuego {
+    margin-top: 30px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+/* Cada elemento de juego */
+.elementosListaJuegos {
+    background: #ffffff;
+    border: 2px solid var(--ColorPrimario);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s;
+}
+
+.elementosListaJuegos:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.elementosListaJuegos h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: var(--ColorPrimario);
+}
+
+.elementosListaJuegos p {
+    flex-grow: 1;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+/* Botones editar y eliminar */
+.botonEditar, .botonEliminar {
+    border: none;
+    font-weight: 700;
+    padding: 10px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    flex: 1;
+}
+
+/* Botón editar */
+.botonEditar {
+    background: var(--ColorPrimario);
+    color: white;
+}
+
+.botonEditar:hover {
+    background: #2e63aa;
+}
+
+/* Botón eliminar */
+.botonEliminar {
+    background: #e63946;
+    color: white;
+}
+
+.botonEliminar:hover {
+    background: #b71c1c;
+}
+
+/* Contenedor de botones en tarjetas */
+.contenedor-botones {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    color: #444;
+    font-size: 0.9rem;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+    font-style: italic;
+}
+
+footer p {
+    margin-bottom: 6px;
+}
+
+/* Mensajes de error y confirmación */
+#mensaje_error {
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    text-align: center;
+    width: 100%;
+}
+
+.mensaje-error {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}
+
+.mensaje-success {
+    background-color: #e8f5e8;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+.mensaje-info {
+    background-color: #e3f2fd;
+    color: #1565c0;
+    border: 1px solid #bbdefb;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+/* Móvil - 1 columna (default ya está en 1fr) */
+@media (max-width: 767px) {
+    .contenedorElementosDeJuego {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+    
+    .contenedor-botones {
+        flex-direction: column;
+    }
+    
+    .botonEditar, .botonEliminar {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 8px;
+    }
+    
+    .botonEditar:last-child, 
+    .botonEliminar:last-child {
+        margin-bottom: 0;
+    }
+    
+    header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .contenedorFormularioAgregar {
+        padding: 20px;
+        margin: 0 15px;
+    }
+}
+
+/* Tablet - 2 columnas */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .contenedorElementosDeJuego {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 800px;
+    }
+    
+    .contenedor-botones {
+        flex-direction: row;
+    }
+    
+    .botonEditar, .botonEliminar {
+        margin-bottom: 0;
+    }
+    
+    .elementosListaJuegos {
+        min-height: 250px;
+    }
+}
+
+/* PC/Escritorio - 3 columnas */
+@media (min-width: 1024px) {
+    .contenedorElementosDeJuego {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 1100px;
+    }
+    
+    .contenedor-botones {
+        flex-direction: row;
+    }
+    
+    .botonEditar, .botonEliminar {
+        margin-bottom: 0;
+    }
+    
+    .elementosListaJuegos {
+        min-height: 280px;
+    }
+}
+
+/* Pantallas muy grandes - 4 columnas */
+@media (min-width: 1440px) {
+    .contenedorElementosDeJuego {
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 1400px;
+    }
+}
+
+/* Ajustes para tablets en landscape */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+    .contenedorElementosDeJuego {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Ajustes para móviles muy pequeños */
+@media (max-width: 360px) {
+    .contenedorElementosDeJuego {
+        gap: 15px;
+    }
+    
+    .elementosListaJuegos {
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    body {
+        padding: 15px;
+        gap: 15px;
+    }
+}
+
+/* Mejoras para formulario en móviles */
+@media (max-width: 480px) {
+    .contenedorFormularioAgregar {
+        padding: 15px;
+    }
+    
+    input[type="text"] {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+    
+    #boton_Agregar {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+        width: 100%;
+    }
+}
+
+/* Asegurar que los botones se vean bien en todos los dispositivos */
+.botonEditar, .botonEliminar {
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* Mejora la legibilidad en móviles */
+@media (max-width: 767px) {
+    .elementosListaJuegos h2 {
+        font-size: 1.3rem;
+    }
+    
+    .elementosListaJuegos p {
+        font-size: 0.9rem;
+    }
+}

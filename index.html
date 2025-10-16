@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>CRUD Videojuegos - ListBy</title>
+</head>
+<body>
+    <header>
+        <h1>ListBy</h1>
+    </header>
+    
+    <main>
+        <h1>Lista de juegos por jugar</h1>
+        
+        <div class="contenedorFormularioAgregar">
+            <form id="formulario_Agregar">
+                <div id="mensaje_error" class="mensaje-error" hidden></div>
+                <div>
+                    <input type="text" placeholder="Título" name="titulo" required>
+                </div>
+                <div>
+                    <input type="text" placeholder="Descripción" name="descripcion" required>
+                </div>
+                <div>
+                    <input type="text" placeholder="Plataforma" name="plataforma" required>
+                </div>
+            </form>
+            <button id="boton_Agregar">Agregar</button>
+        </div>
+        
+        <div class="contenedorElementosDeJuego" id="contenedor_Juegos">
+            <!--Las tarjetas de videojuegos se generarán aqui dinamicamente -->
+        </div>
+    </main>
+    
+    <footer>
+        <p>Página educativa sin fines de lucro</p>
+        <p>By: Ashby Olvera</p>
+    </footer>
+    
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
